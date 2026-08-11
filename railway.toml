@@ -1,0 +1,11 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "artifacts/api-server/Dockerfile"
+
+[deploy]
+startCommand = "node --enable-source-maps dist/index.mjs"
+healthcheckPath = "/api/healthz"
+healthcheckTimeout = 60
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
